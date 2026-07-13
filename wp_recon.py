@@ -28,12 +28,6 @@ import signal
 import threading
 from datetime import datetime
 
-def def_handler(sig, frame):
-    print("\n\n[!] Saliendo...\n")
-    sys.exit(1)
-# Ctrl+C
-signal.signal(signal.SIGINT,def_handler)
-
 try:
     import requests
 except ImportError:
@@ -147,6 +141,12 @@ def body_hash(resp):
 # Cada check_* recibe `buf` (lista) y le hace buf.append(...) en vez de
 # imprimir directamente, para que el volcado final sea atómico por dominio.
 # ----------------------------------------------------------------------
+
+def def_handler(sig, frame):
+    print("\n\n[!] Saliendo...\n")
+    sys.exit(1)
+# Ctrl+C
+signal.signal(signal.SIGINT,def_handler)
 
 def check_user_enum(domain, ua, buf):
     """Enumeración de usuarios vía REST API y ?author=n, sin fuerza bruta de credenciales."""
