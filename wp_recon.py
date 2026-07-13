@@ -24,8 +24,15 @@ import hashlib
 import random
 import re
 import sys
+import signal
 import threading
 from datetime import datetime
+
+def def_handler(sig, frame):
+    print("\n\n[!] Saliendo...\n")
+    sys.exit(1)
+# Ctrl+C
+signal.signal(signal.SIGINT,def_handler)
 
 try:
     import requests
